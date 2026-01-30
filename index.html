@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes, maximum-scale=5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#121212">
+    <title>Новоз М - Лучший навоз в России</title>
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Ранняя инициализация темы для отсутствия мигания -->
+    <script>
+    (function() {
+        try {
+            const theme = localStorage.getItem('theme') || 'dark';
+            if (['light', 'dark', 'auto'].includes(theme)) {
+                const effective = theme === 'auto' 
+                    ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+                    : theme;
+                document.documentElement.setAttribute('data-theme', effective);
+                document.documentElement.style.colorScheme = effective;
+            }
+        } catch (e) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+    })();
+    </script>
+</head>
+<body>
+    
+    <!-- Splash Screen -->
+    <div id="splashScreen" class="splash-screen active">
+        <div class="splash-content">
+            <div class="splash-logo">
+                <svg viewBox="0 0 100 100" class="logo-animation">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="3"/>
+                    <text x="50" y="60" text-anchor="middle" font-size="40" fill="currentColor">🚜</text>
+                </svg>
+            </div>
+            <h2>По заказу сайта писать</h2>
+            <h1>@verloft</h1>
+            <button class="btn-primary" onclick="closeSplash()">К сайту "Новоз М"</button>
+        </div>
+    </div>
+
+    <!-- City Confirmation -->
+    <div id="cityModal" class="modal-overlay">
+        <div class="modal-card city-modal">
+            <p class="city-label">Ваш город:</p>
+            <h3 id="detectedCity">Москва</h3>
+            <div class="city-buttons">
+                <button class="btn-secondary" onclick="confirmCity()">Да, верно</button>
+                <button class="btn-outline" onclick="changeCity()">Другой</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Consent -->
+    <div id="cookieConsent" class="cookie-banner">
+        <div class="cookie-content">
+            <div class="cookie-icon">🍪</div>
+            <div class="cookie-text">
+                <h4>Мы используем cookies</h4>
+                <p>Для улучшения работы сайта и анализа трафика мы используем файлы cookie. Продолжая использовать сайт, вы соглашаетесь с этим.</p>
+            </div>
+            <div class="cookie-actions">
+                <button class="btn-primary" onclick="acceptCookies()">Принять</button>
+                <button class="btn-outline" onclick="declineCookies()">Отклонить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🚜</span>
+                    <span class="logo-text">Новоз М</span>
+                </div>
+                <nav class="nav">
+                    <a href="#home" class="nav-link active">Главная</a>
+                    <a href="#products" class="nav-link">Продукция</a>
+                    <a href="#delivery" class="nav-link">Доставка</a>
+                    <a href="#about" class="nav-link">О нас</a>
+                    <a href="#contacts" class="nav-link">Контакты</a>
+                </nav>
+                <div class="header-actions">
+                    <button class="icon-btn" onclick="openSettings()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M12 1v6m0 6v6m5.196-15.196l-4.242 4.242m0 5.908l-4.242 4.242M23 12h-6m-6 0H1m15.196 5.196l-4.242-4.242m0-5.908l-4.242-4.242"/>
+                        </svg>
+                    </button>
+                    <button class="btn-primary" onclick="openAuthModal()">Войти</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="gradient-text">Наше говно</span> лучшее в России
+                </h1>
+                <p class="hero-subtitle">Мы делаем из дерьма деньги</p>
+                <p class="hero-description">
+                    ООО "Новоз М" - ведущий поставщик отборного коровьего перегноя для крупнейших сельскохозяйственных компаний России
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">11 000₽</div>
+                        <div class="stat-label">за тонну</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">5-15К₽</div>
+                        <div class="stat-label">доставка</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">качество</div>
+                    </div>
+                </div>
+                <button class="btn-hero" onclick="scrollToSection('products')">
+                    <span>Заказать сейчас</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="hero-image">
+                <div class="floating-card">
+                    <span class="emoji">🐄</span>
+                    <p>Отборный коровий перегной</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="section">
+        <div class="container">
+            <h2 class="section-title">Наша продукция</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-icon">🐄</div>
+                    <h3>Коровий навоз</h3>
+                    <p class="product-price">11 000₽ <span>/тонна</span></p>
+                    <ul class="product-features">
+                        <li>✓ Органический состав</li>
+                        <li>✓ Высокое качество</li>
+                        <li>✓ Идеален для удобрения</li>
+                        <li>✓ Сертифицирован</li>
+                    </ul>
+                    <button class="btn-gradient" onclick="orderProduct('cow')">Заказать</button>
+                </div>
+                <div class="product-card featured">
+                    <div class="badge">Хит продаж</div>
+                    <div class="product-icon">🌟</div>
+                    <h3>Премиум перегной</h3>
+                    <p class="product-price">15 000₽ <span>/тонна</span></p>
+                    <ul class="product-features">
+                        <li>✓ Выдержанный 2 года</li>
+                        <li>✓ Максимум питательных веществ</li>
+                        <li>✓ Без запаха</li>
+                        <li>✓ VIP качество</li>
+                    </ul>
+                    <button class="btn-gradient" onclick="orderProduct('premium')">Заказать</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">🐴</div>
+                    <h3>Конский навоз</h3>
+                    <p class="product-price">13 000₽ <span>/тонна</span></p>
+                    <ul class="product-features">
+                        <li>✓ Быстрое разложение</li>
+                        <li>✓ Высокая температура</li>
+                        <li>✓ Для теплиц</li>
+                        <li>✓ Экологичный</li>
+                    </ul>
+                    <button class="btn-gradient" onclick="orderProduct('horse')">Заказать</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Delivery Section -->
+    <section id="delivery" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Доставка по всей России</h2>
+            <div class="delivery-content">
+                <div class="delivery-info">
+                    <div class="info-card">
+                        <div class="info-icon">🚚</div>
+                        <h3>Быстрая доставка</h3>
+                        <p>Доставляем в любую точку России от 3 до 14 дней</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">💰</div>
+                        <h3>Гибкие цены</h3>
+                        <p>Стоимость доставки от 5 000₽ до 15 000₽ в зависимости от объема</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">📦</div>
+                        <h3>Надежная упаковка</h3>
+                        <p>Специальная тара для сохранения качества продукции</p>
+                    </div>
+                </div>
+                <div class="delivery-calculator">
+                    <h3>Калькулятор доставки</h3>
+                    <div class="form-group">
+                        <label>Количество тонн</label>
+                        <input type="number" id="calcTons" min="1" value="1" oninput="calculateDelivery()">
+                    </div>
+                    <div class="form-group">
+                        <label>Город доставки</label>
+                        <input type="text" id="calcCity" placeholder="Введите город">
+                    </div>
+                    <div class="calc-result">
+                        <div class="calc-row">
+                            <span>Стоимость товара:</span>
+                            <span id="calcProduct">11 000₽</span>
+                        </div>
+                        <div class="calc-row">
+                            <span>Доставка:</span>
+                            <span id="calcDelivery">~10 000₽</span>
+                        </div>
+                        <div class="calc-row total">
+                            <span>Итого:</span>
+                            <span id="calcTotal">21 000₽</span>
+                        </div>
+                    </div>
+                    <button class="btn-gradient full-width" onclick="orderWithCalc()">Оформить заказ</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">О компании</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>ООО "Новоз М" - ваш надежный партнер</h3>
+                    <p>Мы специализируемся на поставках высококачественного органического удобрения для крупнейших сельскохозяйственных предприятий России.</p>
+                    <p>Наша компания работает с 2015 года и за это время мы зарекомендовали себя как надежный поставщик с безупречной репутацией.</p>
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <span class="feature-icon">🏆</span>
+                            <span>8+ лет на рынке</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Сертифицированная продукция</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">🤝</span>
+                            <span>500+ довольных клиентов</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="image-placeholder">
+                        <span class="big-emoji">🚜</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacts Section -->
+    <section id="contacts" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Контакты</h2>
+            <div class="contacts-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>Телефон</h3>
+                    <p>+7 (800) 555-35-35</p>
+                    <p>Бесплатно по России</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <h3>Email</h3>
+                    <p>info@novoz-m.ru</p>
+                    <p>support@novoz-m.ru</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>Адрес</h3>
+                    <p>г. Москва, ул. Навозная, 13</p>
+                    <p>Офис 420</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <span class="logo-icon">🚜</span>
+                        <span class="logo-text">Новоз М</span>
+                    </div>
+                    <p class="footer-slogan">Наше говно лучшее в России</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Компания</h4>
+                    <a href="#about">О нас</a>
+                    <a href="#products">Продукция</a>
+                    <a href="#delivery">Доставка</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Поддержка</h4>
+                    <a href="#contacts">Контакты</a>
+                    <a href="#" onclick="openSettings(); return false;">Настройки</a>
+                    <a href="#">Политика конфиденциальности</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Социальные сети</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link">VK</a>
+                        <a href="#" class="social-link">TG</a>
+                        <a href="#" class="social-link">OK</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 ООО "Новоз М". Все права защищены.</p>
+                <p class="footer-credit">Created by Verloft Hub</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal-overlay">
+        <div class="modal-card auth-modal">
+            <button class="modal-close" onclick="closeAuthModal()">×</button>
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchAuthTab('login')">Вход</button>
+                <button class="auth-tab" onclick="switchAuthTab('register')">Регистрация</button>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form active">
+                <h2>Вход в аккаунт</h2>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn-gradient full-width">Войти</button>
+                <p class="form-footer">Нет аккаунта? <a href="#" onclick="switchAuthTab('register'); return false;">Зарегистрируйтесь</a></p>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="auth-form">
+                <h2>Регистрация</h2>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <div class="form-group">
+                    <label>Подтвердите пароль</label>
+                    <input type="password" id="registerPasswordConfirm" required>
+                </div>
+                <button type="submit" class="btn-gradient full-width">Зарегистрироваться</button>
+                <p class="form-footer">Уже есть аккаунт? <a href="#" onclick="switchAuthTab('login'); return false;">Войдите</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal-overlay">
+        <div class="modal-card settings-modal">
+            <button class="modal-close" onclick="closeSettings()">×</button>
+            <h2>Настройки</h2>
+            
+            <!-- Account Profile Section -->
+            <div id="accountProfileSection" class="settings-section" style="display: none;">
+                <h3>🎯 Профиль Аккаунта</h3>
+                <div class="setting-item">
+                    <div class="account-status">
+                        <div class="status-header">
+                            <span class="status-label">Email:</span>
+                            <span id="statusEmail" class="status-value">—</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Дата регистрации:</span>
+                            <span id="statusCreated" class="status-value">—</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Последний вход:</span>
+                            <span id="statusLastLogin" class="status-value">—</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Заказов:</span>
+                            <span id="statusOrders" class="status-value">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>Оформление</h3>
+                <div class="setting-item">
+                    <label>Тема</label>
+                    <div class="theme-selector">
+                        <button class="theme-btn" data-theme="light" onclick="setTheme('light')">
+                            <span class="theme-icon">☀️</span>
+                            <span>Светлая</span>
+                        </button>
+                        <button class="theme-btn active" data-theme="dark" onclick="setTheme('dark')">
+                            <span class="theme-icon">🌙</span>
+                            <span>Темная</span>
+                        </button>
+                        <button class="theme-btn" data-theme="auto" onclick="setTheme('auto')">
+                            <span class="theme-icon">💻</span>
+                            <span>Системная</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>Данные</h3>
+                <div class="setting-item">
+                    <label>Экспорт данных</label>
+                    <button class="btn-outline" onclick="exportData()">Скачать мои данные</button>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>Приватность</h3>
+                <div class="setting-item">
+                    <label>Cookies</label>
+                    <button class="btn-outline" onclick="manageCookies()">Управление cookies</button>
+                </div>
+            </div>
+
+            <div class="settings-section danger-zone">
+                <h3>Опасная зона</h3>
+                <div class="setting-item">
+                    <label>Выход из аккаунта</label>
+                    <button class="btn-outline" onclick="logout()">Выйти</button>
+                </div>
+                <div class="setting-item">
+                    <label>Удаление аккаунта</label>
+                    <p class="setting-description">Это действие необратимо. Все ваши данные будут удалены.</p>
+                    <button class="btn-danger" onclick="deleteAccount()">Удалить аккаунт</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/theme.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/debug-theme.js"></script>
+</body>
+</html>
